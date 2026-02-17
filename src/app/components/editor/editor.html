@@ -1,0 +1,29 @@
+<h1>Editor</h1>
+<div class="toolbar">
+  <button (click)="fabricService.enableDrawing()">✏️ Draw</button>
+  <button (click)="fabricService.disableDrawing()">🛑 Stop</button>
+  <button (click)="fabricService.addRect()">⬛ Rect</button>
+  <button (click)="fabricService.addText()">🔤 Text</button>
+  <button (click)="saveVersion()">💾 Save Version</button>
+</div>
+
+<div class="editor">
+  <canvas #canvas width="1200" height="700"></canvas>
+
+  <div class="annotation-panel" *ngIf="selectedObject">
+    <h4>Annotation</h4>
+    <textarea
+      rows="4"
+      [(ngModel)]="annotationText"
+      placeholder="Add comment"
+    ></textarea>
+    <button (click)="saveAnnotation()">Save</button>
+  </div>
+</div>
+
+<div class="versions">
+  <h4>Versions</h4>
+  <button *ngFor="let v of versions" (click)="loadVersion(v)">
+    Load version
+  </button>
+</div> 
